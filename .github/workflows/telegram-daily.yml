@@ -1,0 +1,20 @@
+name: Post daily gold rate to Telegram
+
+on:
+  # Triggered by cron-job.org (timezone Asia/Kolkata) at 10:30 AM and 6:30 PM IST
+  # via the GitHub API workflow_dispatch call. No GitHub schedule needed.
+  workflow_dispatch: {}
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/post-telegram.mjs
